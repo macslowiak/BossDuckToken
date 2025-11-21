@@ -1,0 +1,72 @@
+{
+  "version": "11.0.0",
+  "description": "Migration catalog - tracks all database migration files",
+  "migrations": [
+    {
+      "version": "1.0.0",
+      "filename": "001_initial_schema.sql",
+      "description": "Initial database schema with admin_wallets and admin_config tables",
+      "order": 1
+    },
+    {
+      "version": "2.0.0",
+      "filename": "002_add_config_properties.sql",
+      "description": "Add config_properties table with enum for all configurable properties",
+      "order": 2
+    },
+    {
+      "version": "3.0.0",
+      "filename": "003_add_boss_tools_enabled.sql",
+      "description": "Add bossToolsEnabled config property to enable/disable Boss Tools feature",
+      "order": 3
+    },
+    {
+      "version": "4.0.0",
+      "filename": "004_add_rate_limit_requests.sql",
+      "description": "Add rateLimitRequests config property to configure rate limit for Solana RPC queue",
+      "order": 4
+    },
+    {
+      "version": "5.0.0",
+      "filename": "005_add_token_price_data.sql",
+      "description": "Add token_price_data table to store DexScreener price data and metadata",
+      "order": 5
+    },
+    {
+      "version": "6.0.0",
+      "filename": "006_add_price_update_interval.sql",
+      "description": "Add priceUpdateInterval config property to configure DexScreener price update interval",
+      "order": 6
+    },
+    {
+      "version": "7.0.0",
+      "filename": "007_add_shared_balances.sql",
+      "description": "Add shared_balances table to store user-shared token balances",
+      "order": 7
+    },
+    {
+      "version": "8.0.0",
+      "filename": "008_add_min_tokens_to_share.sql",
+      "description": "Add minTokensToShare config property to set minimum token requirement for sharing/viewing balances",
+      "order": 8
+    },
+    {
+      "version": "9.0.0",
+      "filename": "009_add_site_enabled.sql",
+      "description": "Add siteEnabled config property to toggle between coming soon page and full site",
+      "order": 9
+    },
+    {
+      "version": "10.0.0",
+      "filename": "010_add_burn_transactions.sql",
+      "description": "Add burn_transactions table to store token burn history",
+      "order": 10
+    },
+    {
+      "version": "11.0.0",
+      "filename": "011_add_burn_config.sql",
+      "description": "Add burnEnabled and minTokensToBurn config properties for Quack Burn feature",
+      "order": 11
+    }
+  ]
+}

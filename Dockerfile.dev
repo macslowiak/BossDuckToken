@@ -1,0 +1,25 @@
+# Development Dockerfile
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install build dependencies for native modules (usb from Trezor adapter)
+# Note: usb is only needed for Trezor hardware wallets, which we don't use
+# But it's a dependency of @solana/wallet-adapter-wallets
+RUN apk add --no-cache python3 make g++ linux-headers eudev-dev libusb-dev
+
+# Install dependencies
+# Note: usb package (from Trezor adapter) requires native compilation
+# We don't use Trezor, but it's a dependency of @solana/wallet-adapter-wallets
+COPY package.json package-lock.json* ./
+RUN npm ci
+
+# Copy the rest of the application
+COPY . .
+
+# Expose the port
+EXPOSE 3000
+
+# Start the development server
+CMD ["npm", "run", "dev"]
+
